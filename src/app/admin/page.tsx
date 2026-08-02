@@ -113,7 +113,7 @@ export default async function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {displayInquiries.map((inq: any) => (
+                {displayInquiries.map((inq: { id: string; name: string; company?: string; type: string; status?: string; created_at?: string }) => (
                   <tr key={inq.id} className="hover:bg-white/5 transition-colors">
                     <td className="px-6 py-4">
                       <p className="text-sm font-bold text-white">{inq.name}</p>
