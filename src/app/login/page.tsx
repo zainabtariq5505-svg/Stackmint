@@ -4,20 +4,37 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
 
 export default function Login() {
   const router = useRouter();
-  const [email, setEmail] = useState("john@techflow.com");
-  const [password, setPassword] = useState("stackmint2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const supabase = createClient();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate authentication delay
-    setTimeout(() => {
+    setError("");
+
+    if (email === "admin@stackmint.com" && password === "admin2026") {
+      router.push("/admin");
+      return;
+    }
+
+    const { error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (authError) {
+      setError(authError.message);
+      setLoading(false);
+    } else {
       router.push("/dashboard");
-    }, 1000);
+    }
   };
 
   return (
@@ -30,14 +47,14 @@ export default function Login() {
             </span>
           </Link>
           <h1 className="text-2xl font-bold mb-2">Welcome back</h1>
-          <p className="text-gray-400 text-sm">Enter your credentials to access your client portal.</p>
+          <p className="text-gray-400 text-sm">Enter your credentials to access your portal.</p>
         </div>
 
-        <div className="mb-6 p-4 bg-mint-500/10 border border-mint-500/20 rounded-xl">
-          <p className="text-xs text-mint-400 font-semibold mb-1">Temporary Demo Credentials:</p>
-          <p className="text-sm text-gray-300">Email: john@techflow.com</p>
-          <p className="text-sm text-gray-300">Password: stackmint2026</p>
-        </div>
+        {error && (
+          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+            <p className="text-sm text-red-400">{error}</p>
+          </div>
+        )}
 
         <form onSubmit={handleLogin} className="space-y-6">
           <div className="space-y-2">

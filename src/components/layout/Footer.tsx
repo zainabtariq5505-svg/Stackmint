@@ -18,10 +18,10 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-6">Services</h4>
             <ul className="space-y-4 text-sm text-gray-400">
-              <li><Link href="/services/website-development" className="hover:text-white transition-colors">Website Development</Link></li>
-              <li><Link href="/services/saas-development" className="hover:text-white transition-colors">SaaS Development</Link></li>
-              <li><Link href="/services/ai-agents" className="hover:text-white transition-colors">AI Agents</Link></li>
-              <li><Link href="/services/discord-bots" className="hover:text-white transition-colors">Discord Bots</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">Website Development</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">SaaS Development</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">AI Agents</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">Discord Bots</Link></li>
             </ul>
           </div>
           <div>
@@ -36,8 +36,8 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-6">Legal</h4>
             <ul className="space-y-4 text-sm text-gray-400">
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
