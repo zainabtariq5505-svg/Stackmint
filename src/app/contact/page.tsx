@@ -45,7 +45,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div>
             <h1 className="text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
-              LET'S BUILD <br/> <span className="text-mint-400">SOMETHING.</span>
+              LET&apos;S BUILD <br/> <span className="text-mint-400">SOMETHING.</span>
             </h1>
             <p className="text-xl text-gray-400 leading-relaxed mb-12 max-w-md">
               Whether you need a premium website, a complex SaaS platform, or an intelligent AI agent, we have the engineering firepower to deliver it.
@@ -67,7 +67,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-bold text-white text-lg mb-1">Discovery Call</h4>
-                  <p className="text-gray-500 text-sm">We'll schedule a call to dive deep into your business goals.</p>
+                  <p className="text-gray-500 text-sm">We&apos;ll schedule a call to dive deep into your business goals.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">

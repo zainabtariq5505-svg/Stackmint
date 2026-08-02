@@ -147,7 +147,7 @@ export default function Home() {
             YOUR NEXT BIG IDEA <br/> DESERVES BETTER SOFTWARE.
           </h2>
           <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-            Tell us what you're building. We'll help you turn it into something people want to use.
+            Tell us what you&apos;re building. We&apos;ll help you turn it into something people want to use.
           </p>
           <Link 
             href="/contact"

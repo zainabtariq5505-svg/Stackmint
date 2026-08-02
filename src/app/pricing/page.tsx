@@ -62,7 +62,7 @@ export default function Pricing() {
             <h3 className="text-2xl font-bold mb-2">Custom</h3>
             <p className="text-gray-400 text-sm mb-6">For complex software, SaaS, AI agents, and automations.</p>
             <div className="mb-8">
-              <span className="text-4xl font-bold">Let's Talk</span>
+              <span className="text-4xl font-bold">Let&apos;s Talk</span>
             </div>
             <ul className="space-y-4 mb-8 flex-grow">
               <li className="flex gap-3 text-sm text-gray-300"><Check className="text-mint-400 shrink-0" size={20} /> Complex Web Applications</li>

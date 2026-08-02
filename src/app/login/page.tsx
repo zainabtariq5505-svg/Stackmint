@@ -75,7 +75,7 @@ export default function Login() {
         </form>
 
         <p className="text-center text-sm text-gray-400 mt-8">
-          Don't have an account? <Link href="/signup" className="text-mint-400 hover:text-mint-300 font-medium">Create one</Link>
+          Don&apos;t have an account? <Link href="/signup" className="text-mint-400 hover:text-mint-300 font-medium">Create one</Link>
         </p>
       </div>
     </div>

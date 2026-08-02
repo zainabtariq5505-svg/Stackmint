@@ -23,7 +23,7 @@ export default function ClientDashboard() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
           <div>
             <h1 className="text-4xl font-display font-bold mb-2">Welcome back, John.</h1>
-            <p className="text-gray-400 text-lg">Here's what's happening with your StackMint projects.</p>
+            <p className="text-gray-400 text-lg">Here&apos;s what&apos;s happening with your StackMint projects.</p>
           </div>
           <Link href="/contact" className="px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-all flex items-center gap-2">
             <Plus size={18} /> New Request

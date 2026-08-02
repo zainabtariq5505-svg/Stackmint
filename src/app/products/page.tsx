@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, ShoppingCart } from "lucide-react";
+import Image from "next/image";
+import { ShoppingCart } from "lucide-react";
 
 export default function Products() {
   const products = [
@@ -42,9 +42,11 @@ export default function Products() {
           {products.map((product, i) => (
             <div key={i} className="group rounded-3xl bg-surface-950 border border-white/5 overflow-hidden flex flex-col hover:border-white/20 transition-all">
               <div className="h-64 w-full overflow-hidden">
-                <img 
-                  src={product.image} 
+                <Image
+                  src={product.image}
                   alt={product.title}
+                  width={800}
+                  height={512}
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
