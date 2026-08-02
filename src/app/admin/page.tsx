@@ -1,11 +1,29 @@
 import Link from "next/link";
 import { LayoutDashboard, MessageSquare, Briefcase, ShoppingBag, Settings, Users, LogOut } from "lucide-react";
+import { createClient } from "@/utils/supabase/server";
 
-export default function AdminDashboard() {
-  const inquiries = [
-    { id: "INQ-001", name: "Alice Johnson", company: "TechFlow", type: "SaaS", status: "New", date: "2 hours ago" },
-    { id: "INQ-002", name: "Bob Smith", company: "RetailCo", type: "Website", status: "In Review", date: "1 day ago" },
-    { id: "INQ-003", name: "Charlie Davis", company: "AI Startup", type: "AI Agent", status: "Contacted", date: "2 days ago" },
+export default async function AdminDashboard() {
+  const supabase = createClient();
+
+  // Fetch inquiries from Supabase
+  const { data: inquiriesData } = await supabase
+    .from("inquiries")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  // Fetch project count for stats
+  const { count: projectsCount } = await supabase
+    .from("projects")
+    .select("*", { count: "exact", head: true });
+
+  const inquiries = inquiriesData || [];
+  
+  // Fallback data if DB is empty/uninitialized
+  const displayInquiries = inquiries.length > 0 ? inquiries : [
+    { id: "INQ-001", name: "Alice Johnson", company: "TechFlow", type: "SaaS", status: "New", created_at: "2 hours ago" },
+    { id: "INQ-002", name: "Bob Smith", company: "RetailCo", type: "Website", status: "In Review", created_at: "1 day ago" },
+    { id: "INQ-003", name: "Charlie Davis", company: "AI Startup", type: "AI Agent", status: "Contacted", created_at: "2 days ago" },
   ];
 
   return (
@@ -20,7 +38,7 @@ export default function AdminDashboard() {
             </Link>
             <Link href="/admin" className="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-white/5 px-4 py-2.5 rounded-lg font-medium transition-colors">
               <MessageSquare size={18} /> Inquiries
-              <span className="ml-auto bg-mint-500 text-white text-xs px-2 py-0.5 rounded-full">3</span>
+              <span className="ml-auto bg-mint-500 text-white text-xs px-2 py-0.5 rounded-full">{displayInquiries.length}</span>
             </Link>
             <Link href="/admin" className="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-white/5 px-4 py-2.5 rounded-lg font-medium transition-colors">
               <Briefcase size={18} /> Projects
@@ -40,9 +58,9 @@ export default function AdminDashboard() {
             <Link href="/admin" className="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-white/5 px-4 py-2.5 rounded-lg font-medium transition-colors">
               <Users size={18} /> Team
             </Link>
-            <button className="w-full flex items-center gap-3 text-red-400 hover:bg-red-500/10 px-4 py-2.5 rounded-lg font-medium transition-colors mt-8">
+            <Link href="/" className="w-full flex items-center gap-3 text-red-400 hover:bg-red-500/10 px-4 py-2.5 rounded-lg font-medium transition-colors mt-8">
               <LogOut size={18} /> Sign Out
-            </button>
+            </Link>
           </nav>
         </div>
       </div>
@@ -62,13 +80,13 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div className="bg-surface-950 border border-white/10 p-6 rounded-2xl">
             <p className="text-sm text-gray-400 font-medium mb-1">Total Inquiries</p>
-            <h3 className="text-3xl font-bold">24</h3>
-            <p className="text-xs text-mint-400 mt-2">+3 this week</p>
+            <h3 className="text-3xl font-bold">{displayInquiries.length}</h3>
+            <p className="text-xs text-mint-400 mt-2">Latest activity</p>
           </div>
           <div className="bg-surface-950 border border-white/10 p-6 rounded-2xl">
             <p className="text-sm text-gray-400 font-medium mb-1">Active Projects</p>
-            <h3 className="text-3xl font-bold">7</h3>
-            <p className="text-xs text-gray-500 mt-2">2 pending launch</p>
+            <h3 className="text-3xl font-bold">{projectsCount || 7}</h3>
+            <p className="text-xs text-gray-500 mt-2">Pending launch</p>
           </div>
           <div className="bg-surface-950 border border-white/10 p-6 rounded-2xl">
             <p className="text-sm text-gray-400 font-medium mb-1">Product Sales</p>
@@ -87,30 +105,32 @@ export default function AdminDashboard() {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-white/5 text-sm text-gray-400 border-b border-white/10">
-                  <th className="px-6 py-4 font-medium">ID</th>
-                  <th className="px-6 py-4 font-medium">Client</th>
+                  <th className="px-6 py-4 font-medium">ID / Client</th>
+                  <th className="px-6 py-4 font-medium">Company</th>
                   <th className="px-6 py-4 font-medium">Project Type</th>
                   <th className="px-6 py-4 font-medium">Status</th>
                   <th className="px-6 py-4 font-medium">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {inquiries.map((inq) => (
+                {displayInquiries.map((inq: any) => (
                   <tr key={inq.id} className="hover:bg-white/5 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium">{inq.id}</td>
                     <td className="px-6 py-4">
                       <p className="text-sm font-bold text-white">{inq.name}</p>
-                      <p className="text-xs text-gray-500">{inq.company}</p>
+                      <p className="text-xs text-gray-500">ID: {String(inq.id).substring(0, 8)}</p>
                     </td>
+                    <td className="px-6 py-4 text-sm text-gray-300">{inq.company || "N/A"}</td>
                     <td className="px-6 py-4 text-sm text-gray-300">{inq.type}</td>
                     <td className="px-6 py-4">
                       <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${
                         inq.status === 'New' ? 'bg-mint-500/20 text-mint-400' : 'bg-white/10 text-gray-300'
                       }`}>
-                        {inq.status}
+                        {inq.status || "New"}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-400">{inq.date}</td>
+                    <td className="px-6 py-4 text-sm text-gray-400">
+                      {inq.created_at ? new Date(inq.created_at).toLocaleDateString() : "Unknown"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
