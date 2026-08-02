@@ -12,13 +12,13 @@ export default function Signup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const supabase = createClient();
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
     
+    const supabase = createClient();
     const { error: authError } = await supabase.auth.signUp({
       email,
       password,
